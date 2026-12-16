@@ -2,7 +2,7 @@
 
 A cinematic specialty coffee house website featuring an interactive menu, a cohesive cafe gallery, and an online table-request flow. Warm espresso tones, expressive typography, and subtle motion create a welcoming digital experience.
 
-![Ember & Oak hero section with a cinematic espresso video background](docs/images/hero-preview.jpg)
+<img src="docs/images/hero-preview.jpg" alt="Ember & Oak hero section with a cinematic espresso video background" width="560" />
 
 *A frame from the site's animated hero, captured from the running application.*
 
