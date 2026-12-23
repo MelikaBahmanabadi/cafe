@@ -1,0 +1,29 @@
+/* Directional typography preserves the existing cafe palette. */
+@font-face{font-family:Vazirmatn;src:url('/assets/fonts/vazirmatn-arabic.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Noto Sans Arabic';src:url('/assets/fonts/noto-sans-arabic.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+.language-switch{display:flex;align-items:center;gap:.2rem;flex-shrink:0;direction:ltr;margin-inline-start:1rem;z-index:1103}
+.language-switch button{font-family:Vazirmatn,'Noto Sans Arabic',var(--sans);font-size:.75rem;padding:.35rem .45rem;min-height:36px;border-bottom:2px solid transparent;color:inherit;white-space:nowrap}
+.language-switch button[aria-pressed=true]{border-color:var(--caramel);color:var(--caramel-soft)}
+.language-switch button:focus-visible{outline:2px solid var(--caramel);outline-offset:2px}
+html[lang=fa]{--sans:Vazirmatn,system-ui,sans-serif;--serif:Vazirmatn,serif;--serif-2:Vazirmatn,serif}
+html[lang=ar]{--sans:'Noto Sans Arabic',system-ui,sans-serif;--serif:'Noto Sans Arabic',serif;--serif-2:'Noto Sans Arabic',serif}
+html[dir=rtl] body{line-height:1.9}
+html[dir=rtl] body *{letter-spacing:0}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.5}
+html[dir=rtl] em{font-style:normal}
+html[dir=rtl] .logo,html[dir=rtl] .preloader-word{direction:ltr;font-family:Fraunces,'Playfair Display',serif}
+html[dir=rtl] .logo-word,html[dir=rtl] .logo-word em{font-family:'Playfair Display',serif}
+html[dir=rtl] .hero-title{font-size:4rem}
+html[dir=rtl] .s2-title{font-size:3rem;line-height:1.6}
+html[dir=rtl] .nav-links{gap:1.4rem}
+html[dir=rtl] .rsv-x{right:auto;left:1rem}
+html[dir=rtl] .rsv-steps{padding-inline-end:1.5rem}
+html[dir=rtl] .s2-time li{border-left:0;border-right:2px solid var(--caramel);padding-left:0;padding-right:1rem}
+html[dir=rtl] .menu-card-tag{left:auto;right:1rem}
+html[dir=rtl] .btn svg{transform:rotate(180deg)}
+html[dir=rtl] .map-svg{direction:ltr}
+.rsv{z-index:2200}.rsv-row>div,.menu-card,.footer-col{min-width:0}
+.news-form input{min-width:0;width:100%}.menu-card-foot{flex-wrap:wrap;gap:.5rem}
+.menu-card-name,.ing-list{overflow-wrap:anywhere}.menu-card-price{direction:ltr}
+@media(max-width:1180px){.nav-links{gap:1rem}.nav-links a{letter-spacing:0}.nav-cta{letter-spacing:0}}
+@media(max-width:640px){.nav{gap:.25rem;padding-inline:1rem}.logo{gap:.35rem}.logo-word{font-size:1rem}.logo-mark{width:26px;height:26px}.language-switch{margin-inline-start:auto;gap:0}.language-switch button{padding:.3rem .35rem;font-size:.7rem}.menu-toggle{width:32px;flex-shrink:0}html[dir=rtl] .hero-title{font-size:2.5rem}html[dir=rtl] .s2-title{font-size:2rem}.rsv h3{font-size:1.5rem}.s2-text{padding:1.25rem}.ing-list{font-size:.6rem}.ing-panel{justify-content:flex-start;padding-top:1rem}.ing-list li{line-height:1.4}.menu-card-img:has(.ing-panel){min-height:170px}.rsv-steps{font-size:.6rem}.rsv-steps span{padding:.35rem .5rem}}

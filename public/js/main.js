@@ -264,7 +264,7 @@
   const renderMenu = cat => {
     const items = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
     gridEl.innerHTML = items.map((p, i) => `
-      <article class="menu-card" style="--i:${i}">
+      <article data-product="${p.id}" class="menu-card" style="--i:${i}">
         <div class="menu-card-img">
           <span class="menu-card-tag">${p.tag}</span>
           ${vesselHTML(p)}
@@ -399,7 +399,7 @@
   let toastTimer;
   function toast(msg) {
     const t = $('#toast');
-    t.textContent = msg;
+    t.textContent = window.CafeI18n.t(msg);
     t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
@@ -440,7 +440,7 @@
         if (!date.value || date.value < date.min || date.value > date.max) { date.classList.add('invalid'); return; }
         date.classList.remove('invalid');
         const d = new Date(date.value + 'T00:00:00');
-        document.getElementById('rsvSummary').textContent = `${form.party_size.value === '10' ? '9–12' : form.party_size.value} guests · ${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} · ${form.reservation_time.value} · ${form.area.value}`;
+        document.getElementById('rsvSummary').textContent = `${form.party_size.value === '10' ? '9–12' : form.party_size.value} ${window.CafeI18n.t('Guests')} · ${d.toLocaleDateString(window.CafeI18n.language === 'en' ? 'en-US' : window.CafeI18n.language === 'fa' ? 'fa-IR' : 'ar', { weekday: 'long', month: 'long', day: 'numeric' })} · ${form.reservation_time.value} · ${window.CafeI18n.t(form.area.value)}`;
       }
       go(+nx.dataset.go);
     }
@@ -458,7 +458,7 @@
       const r = await fetch('/api/public/reservations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || 'Something went wrong.');
-      document.getElementById('rsvDoneText').textContent = `Thank you, ${data.full_name.split(' ')[0]}! ${document.getElementById('rsvSummary').textContent}. We'll call you at ${data.phone} to confirm.`;
+      document.getElementById('rsvDoneText').textContent = window.CafeI18n.language === 'fa' ? `ممنون ${data.full_name}! ${document.getElementById('rsvSummary').textContent}. برای تأیید با ${data.phone} تماس می‌گیریم.` : window.CafeI18n.language === 'ar' ? `شكراً ${data.full_name}! ${document.getElementById('rsvSummary').textContent}. سنتصل بك على ${data.phone} للتأكيد.` : `Thank you, ${data.full_name}! ${document.getElementById('rsvSummary').textContent}. We'll call you at ${data.phone} to confirm.`;
       go(3);
     } catch (x) { err.textContent = x.message || 'Could not send. Please try again.'; }
     finally { btn.disabled = false; btn.textContent = 'Confirm reservation'; }
@@ -468,14 +468,14 @@
 /* ---------- Open-now badge, year, back to top ---------- */
 (() => {
   const el = document.getElementById('openNow');
-  if (el) {
+  const updateHours = () => { if (el) {
     const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
     const d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
     const [o, c] = (d === 0 || d === 6) ? [8, 22] : [7, 21];
     const open = h >= o && h < c;
     el.classList.toggle('is-open', open);
-    el.querySelector('span').textContent = open ? `Open now · until ${c - 12} PM` : `Closed · opens ${o} AM`;
-  }
+    el.querySelector('span').textContent = window.CafeI18n.language === 'fa' ? (open ? `باز · تا ساعت ${c}` : `بسته · بازگشایی ساعت ${o}`) : window.CafeI18n.language === 'ar' ? (open ? `مفتوح · حتى ${c}:00` : `مغلق · يفتح ${o}:00`) : (open ? `Open now · until ${c - 12} PM` : `Closed · opens ${o} AM`);
+  }}; updateHours(); window.addEventListener('cafe:language', updateHours);
   const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
   const top = document.getElementById('toTop');
   if (top) {
